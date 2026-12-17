@@ -748,6 +748,11 @@
   .pp-tit span{font-size:10px;color:#fff;background:#28B260;border-radius:5px;padding:1px 6px}
   .pp p{margin:0 0 5px}
   .pp-lista{list-style:none;display:grid;gap:3px;margin:2px 0}
+  .pp h4.pp-sub{font-size:11px;font-weight:800;color:#0D5C63;margin:7px 0 3px;grid-column:1/-1}
+  .pp u{text-decoration:underline}
+  .fmt-barra{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 4px}
+  .fmt-barra button{border:1px solid var(--linha,#E3ECEC);background:#fff;border-radius:7px;padding:3px 9px;font:inherit;font-size:12.5px;color:#0D5C63;cursor:pointer;min-width:30px}
+  .fmt-barra button:hover{background:#F0F7F7}
   .pp-lista li{position:relative;padding-left:14px}
   .pp-lista li::before{content:"";position:absolute;left:2px;top:6px;width:6px;height:6px;border-radius:2px;background:#13A3B5}
   .pp-lista.duas{grid-template-columns:1fr 1fr;column-gap:14px}
@@ -1476,7 +1481,7 @@ const GRAPH = CONFIG.api + "/graph";
 const CATALOGO = {"versao": 2, "areas": [{"id": "comercial", "nome": "Comercial", "descricao": "Estudo, prospecção, apresentações e fechamento.", "icone": "i-a-com", "pasta": "Comercial", "subs": [{"id": "estudo", "nome": "Materiais de Estudo", "descricao": "Posicionamento, ICP, scripts e guias de venda.", "pasta": "Materiais de Estudo"}, {"id": "prospeccao", "nome": "Ferramentas de Prospecção", "descricao": "Controle de prospecção, CRM e agenda de reuniões.", "pasta": "Ferramentas de Prospecção"}, {"id": "apresentacoes", "nome": "Apresentações Comerciais", "descricao": "Apresentação institucional e por segmento.", "pasta": "Apresentações Comerciais"}, {"id": "propostas", "nome": "Propostas, Preços e Contratos", "descricao": "Precificação, planos, propostas e contratos.", "pasta": "Propostas, Preços e Contratos"}]}, {"id": "bpo", "nome": "BPO Financeiro", "descricao": "Gestão das rotinas financeiras do cliente.", "icone": "i-a-bpo", "pasta": "BPO Financeiro", "subs": [{"id": "diagnostico", "nome": "Diagnóstico", "descricao": "Levantamento da situação do cliente.", "pasta": "Diagnóstico"}, {"id": "onboarding", "nome": "Onboarding e Implantação", "descricao": "Kick-off, acessos e ativação do cliente.", "pasta": "Onboarding e Implantação"}, {"id": "execucao", "nome": "Execução e Entregas", "descricao": "Rotina, acompanhamento e entregáveis.", "pasta": "Execução e Entregas"}]}, {"id": "fpa", "nome": "FP&A", "descricao": "Indicadores gerenciais e análise de desempenho.", "icone": "i-a-fpa", "pasta": "FP&A", "subs": [{"id": "diagnostico", "nome": "Diagnóstico", "descricao": "Levantamento da situação do cliente.", "pasta": "Diagnóstico"}, {"id": "onboarding", "nome": "Onboarding e Implantação", "descricao": "Kick-off, acessos e ativação do cliente.", "pasta": "Onboarding e Implantação"}, {"id": "execucao", "nome": "Execução e Entregas", "descricao": "Rotina, acompanhamento e entregáveis.", "pasta": "Execução e Entregas"}]}, {"id": "planejamento", "nome": "Planejamento Financeiro", "descricao": "Orçamentos, fluxo de caixa e cenários.", "icone": "i-a-pla", "pasta": "Planejamento Financeiro", "subs": [{"id": "diagnostico", "nome": "Diagnóstico", "descricao": "Levantamento da situação do cliente.", "pasta": "Diagnóstico"}, {"id": "onboarding", "nome": "Onboarding e Implantação", "descricao": "Kick-off, acessos e ativação do cliente.", "pasta": "Onboarding e Implantação"}, {"id": "execucao", "nome": "Execução e Entregas", "descricao": "Rotina, acompanhamento e entregáveis.", "pasta": "Execução e Entregas"}]}, {"id": "processos", "nome": "Consultoria de Processos", "descricao": "Mapeamento e redesenho de processos.", "icone": "i-a-pro", "pasta": "Consultoria de Processos", "subs": [{"id": "diagnostico", "nome": "Diagnóstico", "descricao": "Levantamento da situação do cliente.", "pasta": "Diagnóstico"}, {"id": "onboarding", "nome": "Onboarding e Implantação", "descricao": "Kick-off, acessos e ativação do cliente.", "pasta": "Onboarding e Implantação"}, {"id": "execucao", "nome": "Execução e Entregas", "descricao": "Rotina, acompanhamento e entregáveis.", "pasta": "Execução e Entregas"}]}], "itens": [{"area": "comercial", "sub": "estudo", "nome": "Plano de Ação WL Expertise", "ext": "pdf", "descricao": "Posicionamento ABC da WL: quem atende, resultado que entrega e diferencial."}, {"area": "comercial", "sub": "estudo", "nome": "Definição de ICP", "ext": "docx", "descricao": "Perfil de cliente ideal da WL Expertise."}, {"area": "comercial", "sub": "estudo", "nome": "Lógica Comercial da WL (ICP)", "ext": "docx", "descricao": "Lógica comercial e critérios de qualificação por ICP."}, {"area": "comercial", "sub": "estudo", "nome": "Mapa de Posicionamento", "ext": "docx", "descricao": "Roteiro para definir nicho, problema, resultado, mecanismo e diferencial."}, {"area": "comercial", "sub": "estudo", "nome": "Pesquisa de Dores e Metas com Clientes", "ext": "docx", "descricao": "Levantamento das dores e metas da base de clientes."}, {"area": "comercial", "sub": "estudo", "nome": "Script de Vendas (Call)", "ext": "docx", "descricao": "Roteiro da reunião de vendas, da abertura ao fechamento."}, {"area": "comercial", "sub": "estudo", "nome": "Script Único", "ext": "docx", "descricao": "Script de abordagem comercial."}, {"area": "comercial", "sub": "prospeccao", "nome": "Tabela de Trabalho – Controle Diário de Prospecção", "ext": "pdf", "descricao": "Folha diária de ligações, agendamentos, entrevistas e fechamentos."}, {"area": "comercial", "sub": "prospeccao", "nome": "CRM para Consultorias", "ext": "xlsx", "descricao": "Painel de leads, oportunidades, clientes e atividades."}, {"area": "comercial", "sub": "prospeccao", "nome": "Reuniões Agendadas – Base de Clientes", "ext": "xlsx", "descricao": "Gestão de visitas comerciais e tentativas de contato."}, {"area": "comercial", "sub": "estudo", "nome": "E-book Acelerador de Vendas de BPO Financeiro", "ext": "pdf", "descricao": "Guia de vendas para serviços de BPO Financeiro."}, {"area": "comercial", "sub": "estudo", "nome": "Programa de Indicação", "ext": "pdf", "descricao": "Como estruturar um programa de indicação de clientes."}, {"area": "comercial", "sub": "propostas", "nome": "Termo de Parceria – Indicação de Cliente", "ext": "docx", "descricao": "Termo para parceiros que indicam clientes."}, {"area": "comercial", "sub": "apresentacoes", "nome": "Apresentação Institucional WL Expertise", "ext": "pdf", "descricao": "Apresentação oficial da WL e das quatro frentes."}, {"area": "comercial", "sub": "apresentacoes", "nome": "Modelo de Apresentação da Consultoria", "ext": "pptx", "descricao": "Modelo de slides para apresentar a consultoria ao cliente."}, {"area": "comercial", "sub": "apresentacoes", "nome": "Apresentação Comercial – Clínicas", "ext": "pdf", "descricao": "Proposta de valor para clínicas e grupos médicos."}, {"area": "comercial", "sub": "apresentacoes", "nome": "Apresentação Comercial – Estética", "ext": "pdf", "descricao": "Proposta de valor para negócios de estética."}, {"area": "comercial", "sub": "apresentacoes", "nome": "Apresentação Comercial – Rental", "ext": "pdf", "descricao": "Proposta de valor para locadoras de equipamentos."}, {"area": "comercial", "sub": "apresentacoes", "nome": "Apresentação Comercial – Engenharia e Arquitetura", "ext": "pdf", "descricao": "Proposta de valor para escritórios de engenharia e arquitetura."}, {"area": "comercial", "sub": "apresentacoes", "nome": "Apresentação Comercial – Criadores de Conteúdo", "ext": "pdf", "descricao": "Proposta de valor para criadores de conteúdo."}, {"area": "comercial", "sub": "propostas", "nome": "Calculadora de Preço da Consultoria", "ext": "xlsx", "descricao": "Precificação por escopo, urgência e complexidade, com simulador de pacotes."}, {"area": "comercial", "sub": "propostas", "nome": "Tabela de Planos do BPO Financeiro", "ext": "xlsx", "descricao": "Planos básico, intermediário e avançado, mais tabela de adicionais."}, {"area": "comercial", "sub": "propostas", "nome": "Modelo Comercial – 9 Planos BPO + FP&A", "ext": "docx", "descricao": "Estrutura comercial integrada de BPO e FP&A em 9 planos."}, {"area": "comercial", "sub": "propostas", "nome": "Modelo Comercial – Rental (Planos e Negociação)", "ext": "docx", "descricao": "Planos e regras de negociação para o segmento Rental."}, {"area": "comercial", "sub": "propostas", "nome": "Modelo de Proposta de Consultoria", "ext": "docx", "descricao": "Modelo de proposta comercial."}, {"area": "comercial", "sub": "propostas", "nome": "Modelo de Oferta acima de R$ 5 mil", "ext": "docx", "descricao": "Estrutura de oferta para tickets acima de R$ 5 mil."}, {"area": "comercial", "sub": "propostas", "nome": "Modelo de Contrato de Consultoria", "ext": "docx", "descricao": "Modelo de contrato de prestação de serviços."}, {"area": "processos", "sub": "diagnostico", "nome": "Formulário de Diagnóstico do Cliente", "ext": "docx", "descricao": "Perguntas para o diagnóstico inicial do cliente."}, {"area": "fpa", "sub": "diagnostico", "nome": "Diagnóstico Financeiro v2", "ext": "xlsx", "descricao": "Escala de maturidade financeira e índice de competitividade."}, {"area": "bpo", "sub": "diagnostico", "nome": "BPO Financeiro – Diagnóstico Preliminar", "ext": "xlsx", "descricao": "Questionário preliminar das rotinas financeiras."}, {"area": "bpo", "sub": "execucao", "nome": "Mapa Quente da Operação", "ext": "xlsx", "descricao": "Classificação da carteira por nicho, assessora e criticidade."}, {"area": "processos", "sub": "diagnostico", "nome": "Ata e Briefing de Reunião", "ext": "docx", "descricao": "Modelo para registrar reuniões e briefings."}, {"area": "bpo", "sub": "onboarding", "nome": "Questionário de Kick-off", "ext": "xlsx", "descricao": "Roteiro da reunião de kick-off: fluxos de entrada e saída."}, {"area": "processos", "sub": "onboarding", "nome": "Formulário de Onboarding", "ext": "docx", "descricao": "Coleta de informações para iniciar o projeto."}, {"area": "bpo", "sub": "onboarding", "nome": "Planilha de Onboarding do Cliente", "ext": "xlsx", "descricao": "Plano de ativação, relação de clientes e timeline."}, {"area": "bpo", "sub": "onboarding", "nome": "Criação de Acesso Secundário nos Bancos", "ext": "pdf", "descricao": "Passo a passo de acesso secundário por banco (Cora, Inter e outros)."}, {"area": "bpo", "sub": "onboarding", "nome": "SLA – Treinamento e Ativação", "ext": "pptx", "descricao": "Acordo de nível de serviço da fase de treinamento e ativação."}, {"area": "processos", "sub": "execucao", "nome": "Cronograma da Consultoria", "ext": "xlsx", "descricao": "Cronograma por fase, status, prioridade e responsável."}, {"area": "processos", "sub": "execucao", "nome": "Plano de Ação Personalizado", "ext": "docx", "descricao": "Plano de ação do cliente após o diagnóstico."}, {"area": "processos", "sub": "execucao", "nome": "Materiais de Entrega", "ext": "xlsx", "descricao": "Checklist e resumo de tudo que precisa ser entregue."}, {"area": "bpo", "sub": "execucao", "nome": "Planilha de Gestão de Processos do Cliente", "ext": "xlsx", "descricao": "Gestão da operação por operador, plano de ação e timeline."}], "legado": {"01 - Estratégia e Posicionamento": "comercial/estudo", "02 - Prospecção e Vendas": "comercial/prospeccao", "03 - Apresentações Comerciais": "comercial/apresentacoes", "04 - Propostas, Preços e Contratos": "comercial/propostas", "05 - Diagnóstico": "bpo/diagnostico", "06 - Onboarding e Implantação": "bpo/onboarding", "07 - Execução e Entregas": "bpo/execucao"}};
 
 /* Módulos do sistema (os marcados "breve" entram nas próximas fases) */
-const VERSAO = "v53";
+const VERSAO = "v54";
 document.querySelectorAll(".versao-sis").forEach(x => x.textContent = VERSAO);
 const MODULOS = [
   { id: "inicio", nome: "Início", icone: "i-home" },
@@ -1610,6 +1615,61 @@ async function carregarEquipe() {
     if (nomes.length) RESPONSAVEIS.splice(0, RESPONSAVEIS.length, ...nomes);
   } catch {}
 }
+
+/* ---- Formatação simples dos campos de texto: **negrito**, *itálico*, __sublinhado__, "- " tópico, "# " título ---- */
+const fmtIn = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/__(.+?)__/g, "<u>$1</u>").replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, "$1<i>$2</i>");
+const semFmt = t => String(t || "").replace(/^\s*(#\s+|-\s+|•\s*)/, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/__(.+?)__/g, "$1").replace(/\*(.+?)\*/g, "$1");
+/* Texto corrido: parágrafos, títulos e listas */
+function fmtBlocos(s, clsLista = "pp-lista") {
+  let h = "", ul = false;
+  const fecha = () => { if (ul) { h += "</ul>"; ul = false; } };
+  for (const raw of String(s || "").split("\n")) {
+    const l = raw.trim(); if (!l) { fecha(); continue; }
+    if (/^#\s+/.test(l)) { fecha(); h += `<h4 class="pp-sub">${fmtIn(l.replace(/^#\s+/, ""))}</h4>`; }
+    else if (/^(-|•)\s*/.test(l)) { if (!ul) { h += `<ul class="${clsLista}">`; ul = true; } h += `<li>${fmtIn(l.replace(/^(-|•)\s*/, ""))}</li>`; }
+    else { fecha(); h += `<p>${fmtIn(l)}</p>`; }
+  }
+  fecha(); return h;
+}
+/* Campo "uma por linha": cada linha é um tópico; "# " abre um título no meio da lista */
+function fmtLista(s, clsLista = "pp-lista", antes = "") {
+  let h = "", ul = false;
+  const abre = () => { if (!ul) { h += `<ul class="${clsLista}">`; ul = true; } }, fecha = () => { if (ul) { h += "</ul>"; ul = false; } };
+  if (antes) { abre(); h += antes; }
+  for (const raw of String(s || "").split("\n")) {
+    const l = raw.trim(); if (!l) continue;
+    if (/^#\s+/.test(l)) { fecha(); h += `<h4 class="pp-sub">${fmtIn(l.replace(/^#\s+/, ""))}</h4>`; }
+    else { abre(); h += `<li>${fmtIn(l.replace(/^(-|•)\s*/, ""))}</li>`; }
+  }
+  fecha(); return h;
+}
+/* Barra de formatação acima de um textarea */
+const barraFmt = () => `<div class="fmt-barra" role="toolbar" aria-label="Formatação"><button type="button" data-fmt="b" title="Negrito"><b>B</b></button><button type="button" data-fmt="i" title="Itálico"><i>I</i></button><button type="button" data-fmt="u" title="Sublinhado"><u>S</u></button><button type="button" data-fmt="li" title="Tópico">•&nbsp;Tópico</button><button type="button" data-fmt="h" title="Título">Título</button></div>`;
+function aplicarFmt(ta, tipo) {
+  const v = ta.value; let a = ta.selectionStart, z = ta.selectionEnd;
+  if (tipo === "b" || tipo === "i" || tipo === "u") {
+    const m = { b: "**", i: "*", u: "__" }[tipo];
+    const sel = v.slice(a, z), dentro = sel.length > 2 * m.length && sel.startsWith(m) && sel.endsWith(m) && !(tipo === "i" && /^\*\*|\*\*$/.test(sel));
+    if (dentro) { ta.setRangeText(sel.slice(m.length, -m.length), a, z, "select"); }
+    else if (v.slice(a - m.length, a) === m && v.slice(z, z + m.length) === m && !(tipo === "i" && (v[a - m.length - 1] === "*" || v[z + 1] === "*"))) {
+      ta.setRangeText(sel, a - m.length, z + m.length, "select");
+    } else if (a === z) { ta.setRangeText(m + m, a, z, "start"); ta.selectionStart = ta.selectionEnd = a + m.length; }
+    else { ta.setRangeText(m + sel + m, a, z, "start"); ta.setSelectionRange(a + m.length, z + m.length); }
+  } else {
+    const pref = tipo === "h" ? "# " : "- ";
+    const ini = v.lastIndexOf("\n", a - 1) + 1, fim0 = v.indexOf("\n", z), fim = fim0 < 0 ? v.length : fim0;
+    const ls = v.slice(ini, fim).split("\n"), todas = ls.every(l => !l.trim() || l.startsWith(pref));
+    const novo = ls.map(l => !l.trim() ? l : todas ? l.slice(pref.length) : pref + l.replace(/^(#\s+|-\s+|•\s*)/, "")).join("\n");
+    ta.setRangeText(novo, ini, fim, "select");
+  }
+  ta.focus();
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+}
+document.addEventListener("mousedown", e => { if (e.target.closest(".fmt-barra button")) e.preventDefault(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest(".fmt-barra [data-fmt]"); if (!b) return;
+  const ta = b.closest(".campo")?.querySelector("textarea"); if (ta) aplicarFmt(ta, b.dataset.fmt);
+});
 
 /* Nome completo do usuário (Sistema → Usuários) a partir do primeiro nome usado nos campos "Responsável" */
 const nomeCompleto = n => { n = String(n || "").trim(); if (!n) return ""; const u = EQUIPE.find(x => x.primeiro === n || x.nome === n); return u?.nome || n; };
@@ -6060,7 +6120,7 @@ function abrirProposta(id) {
     dg ? `Pré-proposta gerada a partir do ${nomeDiag(dg)} ${dg.id}. Tudo é editável e salvo automaticamente.` : "Tudo é editável e salvo automaticamente.",
     `<span class="chip-etapa" style="--cor:${st[1]}"><i></i>${st[0]}</span><span class="status-salvo" id="statusSalvo">Salvo na nuvem</span>`);
   const campoC = (k, rot, tipo = "text") => `<div class="campo"><label>${rot}</label><input type="${tipo}" data-pc="${k}" value="${esc(c[k] || "")}"></div>`;
-  const ta = (k, rot, rows, dica = "") => `<div class="campo"><label>${rot}${dica ? ` <span class="dica-campo">${dica}</span>` : ""}</label><textarea data-p="${k}" rows="${rows}">${esc(pp[k] || "")}</textarea></div>`;
+  const ta = (k, rot, rows, dica = "") => `<div class="campo"><label>${rot}${dica ? ` <span class="dica-campo">${dica}</span>` : ""}</label>${barraFmt()}<textarea data-p="${k}" rows="${rows}">${esc(pp[k] || "")}</textarea></div>`;
   $("atdConteudo").innerHTML = `
   <div class="diag-grade">
     <div class="diag-form">
@@ -6140,7 +6200,7 @@ function htmlItemProp(it, k) {
         <div class="calc-rod">Total ${brl(c.bruto ?? (c.horas || 0) * (c.hora || 0))} → arredondado ${moeda(it.sugerido)}</div>
         <button class="lnk" data-it-acao="recalcular" data-it="${k}">Recalcular com as respostas atuais do diagnóstico ›</button>
       </details>
-      <div class="campo"><label>Entregas <span class="dica-campo">uma por linha · aparecem no PDF</span></label><textarea data-it="${k}" data-f="entregas" rows="6">${esc(it.entregas || "")}</textarea></div>
+      <div class="campo"><label>Entregas <span class="dica-campo">uma por linha · aparecem no PDF</span></label>${barraFmt()}<textarea data-it="${k}" data-f="entregas" rows="6">${esc(it.entregas || "")}</textarea></div>
     </div></section>`;
 }
 function atualizarResumoProp() {
@@ -6314,8 +6374,8 @@ function htmlPDFProposta(pp) {
   const validade = new Date(dt.getTime() + (Number(pp.validade) || 15) * 864e5).toLocaleDateString("pt-BR");
   let sec = 0;
   const tit = txt => `<div class="pp-tit"><span>${String(++sec).padStart(2, "0")}</span>${esc(txt)}</div>`;
-  const par = s => linhas(s).map(l => `<p>${esc(l)}</p>`).join("");
-  const lista = s => `<ul class="pp-lista">${linhas(s).map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
+  const par = s => fmtBlocos(s);
+  const lista = s => fmtLista(s);
   const consultor = nomeCompleto(pp.responsavel);
   return `<div class="pp">
     <div class="pp-capa">
@@ -6335,7 +6395,7 @@ function htmlPDFProposta(pp) {
     ${pp.objetivos?.trim() ? `<div class="pp-bloco">${tit("Onde queremos chegar")}${lista(pp.objetivos)}</div>` : ""}
     <div class="pp-bloco">${tit("O que está incluído")}
       ${(pp.itens || []).map(it => `<div class="pp-serv"><div class="pp-serv-cab"><b>${esc(it.nome || SERVICOS[it.serv].nome)}</b><span>${esc(it.plano)}</span></div>
-        <ul class="pp-lista duas">${linhas(it.entregas).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+        ${fmtLista(it.entregas, "pp-lista duas")}
         ${it.serv === "rt" ? `<div class="pp-nota">Duração prevista: ${it.meses} meses.</div>` : ""}</div>`).join("")}</div>
     <div class="pp-bloco pp-invest">${tit("Investimento")}
       <table class="pp-tab"><thead><tr><th>Serviço</th><th>Plano</th><th>Forma</th><th>Valor</th></tr></thead><tbody>
@@ -6346,7 +6406,7 @@ function htmlPDFProposta(pp) {
       <div class="pp-totais">${t.mensal ? `<div><small>Investimento mensal</small><b>${brl(t.mensal)}</b></div>` : ""}${t.unico ? `<div><small>Investimento único</small><b>${brl(t.unico)}</b></div>` : ""}</div>
       <div class="pp-pag"><small>Forma de pagamento</small>${(pp.itens || []).map(it => `<p><b>${esc(it.nome || SERVICOS[it.serv].nome)}:</b> ${esc(pagamentoItem(it))}</p>`).join("")}</div>
     </div>
-    <div class="pp-bloco">${tit("Condições")}<ul class="pp-lista"><li>Proposta válida até ${validade}.</li>${linhas(pp.condicoes).map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>
+    <div class="pp-bloco">${tit("Condições")}${fmtLista(pp.condicoes, "pp-lista", `<li>Proposta válida até ${validade}.</li>`)}</div>
     ${pp.proximos?.trim() ? `<div class="pp-bloco">${tit("Próximos passos")}${par(pp.proximos)}</div>` : ""}
     <div class="pp-bloco pp-aceite">${tit("Aceite")}<p>De acordo com os termos apresentados nesta proposta.</p>
       <div class="pp-assin"><div><i></i><b>${esc(c.contato || c.empresa || "Cliente")}</b><span>${esc(c.empresa || "")}</span><span>Data: ____/____/______</span></div>
@@ -6496,7 +6556,7 @@ function proximoVencimento(dia, minDias = 3) {
   while (d < lim) d = new Date(d.getFullYear(), d.getMonth() + 1, dia, 12);
   return d.toISOString().slice(0, 10);
 }
-const limparEntregas = s => String(s || "").split("\n").map(x => x.trim()).filter(x => x && !/^tudo d[oa] /i.test(x) && !/^setores no escopo/i.test(x));
+const limparEntregas = s => String(s || "").split("\n").map(x => x.trim()).filter(x => x && !/^#\s/.test(x)).map(semFmt).filter(x => x && !/^tudo d[oa] /i.test(x) && !/^setores no escopo/i.test(x));
 const ehProjeto = it => SERVICOS[it.serv].cobranca === "unico" && !(it.serv === "rt" && it.modalidade === "recorrente");
 
 /* Monta o rascunho do contrato a partir da proposta (e do CRM) */
