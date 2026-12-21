@@ -116,7 +116,7 @@ function toast(msg, tipo = "", ms = 3200) {
 }
 async function api(caminho, opcoes = {}) {
   const s = lerLocal(SESSAO);
-  const r = await fetch(API + caminho, { ...opcoes, headers: { "Content-Type": "application/json", "X-Site": location.href, ...(s?.token ? { Authorization: "Bearer " + s.token } : {}) } });
+  const r = await fetch(API + caminho, { ...opcoes, headers: { "Content-Type": "application/json", ...(s?.token ? { Authorization: "Bearer " + s.token } : {}) } });
   const j = await r.json().catch(() => ({}));
   if (r.status === 401 && caminho !== "/auth/login" && caminho !== "/auth/senha") { try { localStorage.removeItem(SESSAO); } catch {} telaLogin("Sua sessão expirou. Entre novamente."); throw new Error("Sessão expirada"); }
   if (!r.ok) throw new Error(j.erro || "Erro " + r.status);
