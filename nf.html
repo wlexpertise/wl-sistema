@@ -409,7 +409,45 @@ function telaConfig() {
       <div class="campo"><label>E-mail do financeiro da empresa <small>· recebe cópia de cada nota enviada ao paciente</small></label><input id="cCc" type="email" value="${esc(e.ccEmail)}"></div>
       <div class="campo"><label>Atendimentos mais comuns <small>· um por linha, viram sugestões no cadastro</small></label><textarea id="cServ" rows="4">${esc((e.servicos || []).join("\n"))}</textarea></div>
       <div class="campo"><label><input type="checkbox" id="cAtivo" style="width:auto;margin-right:8px" ${e.ativo ? "checked" : ""}>Módulo ativo (desmarcado, clínica e contabilidade perdem o acesso)</label></div>
-      <button class="full">Salvar configuração</button></form></div>`;
+      <button class="full">Salvar configuração</button></form></div>
+    <div class="card"><p class="eyebrow">Acessos</p><h1>Quem usa esta área</h1>
+      <p class="sub">A clínica cadastra os atendimentos; a contabilidade emite as notas. Cada pessoa vê só a parte dela e só desta empresa.</p>
+      <div id="listaAcessos" style="margin-top:14px"><div class="vazio">Carregando…</div></div>
+      <form id="fAcesso" style="margin-top:16px;border-top:1px solid var(--borda);padding-top:16px">
+        <p class="eyebrow">Novo acesso</p>
+        <div class="campo"><label>Perfil</label><select id="nPapel"><option value="clinica">Clínica · cadastra os atendimentos</option><option value="contabil">Contabilidade · emite as notas</option></select></div>
+        <div class="duas"><div class="campo"><label>Nome</label><input id="nNome" autocomplete="off"></div>
+          <div class="campo"><label>E-mail <small>· Gmail, Outlook ou qualquer outro</small></label><input id="nEmail" type="email" autocomplete="off"></div></div>
+        <div class="campo"><label>Senha provisória <small>· a pessoa troca no primeiro acesso</small></label><input id="nSenha" autocomplete="off"></div>
+        <button class="full">Criar acesso</button></form></div>`;
+}
+const senhaProv = () => { const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz"; let s = ""; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)]; return s + (100 + Math.floor(Math.random() * 900)); };
+const msgAcesso = (nome, email, senha) => `Olá, ${nome.split(" ")[0]}! Seu acesso à área de notas por atendimento (${empAtual().empresa}) está pronto.\n\nLink: ${location.origin + location.pathname}\nE-mail: ${email}\nSenha provisória: ${senha}\n\nNo primeiro acesso você cria a sua senha.`;
+async function copiarTxt(t) { try { await navigator.clipboard.writeText(t); } catch { const x = document.createElement("textarea"); x.value = t; document.body.appendChild(x); x.select(); document.execCommand("copy"); x.remove(); } }
+async function carregarAcessos() {
+  const box = $("listaAcessos"); if (!box) return;
+  try {
+    const us = (await api("/admin/usuarios")).filter(u => ["clinica", "contabil"].includes(u.papel) && (u.nfEmpresas || []).includes(cid));
+    box.innerHTML = us.length ? us.map(u => `<div class="dado" style="margin-bottom:6px;${u.ativo === false ? "opacity:.55" : ""}"><div><small>${u.papel === "clinica" ? "Clínica" : "Contabilidade"}${u.ativo === false ? " · desativado" : u.trocarSenha ? " · ainda não entrou" : ""}</small><span><b>${esc(u.nome)}</b><br>${esc(u.email)}</span></div>
+      <div style="display:grid;gap:4px;flex:none"><button type="button" data-u="senha" data-em="${esc(u.email)}" data-nome="${esc(u.nome)}">Nova senha</button><button type="button" data-u="${u.ativo === false ? "ativar" : "desativar"}" data-em="${esc(u.email)}">${u.ativo === false ? "Reativar" : "Desativar"}</button></div></div>`).join("")
+      : `<div class="vazio">Nenhum acesso criado ainda.</div>`;
+    box.querySelectorAll("[data-u]").forEach(b => b.onclick = async () => {
+      const em = b.dataset.em, a = b.dataset.u;
+      try {
+        if (a === "senha") {
+          const nova = senhaProv();
+          if (!confirm(`Gerar uma nova senha provisória para ${em}? A senha atual deixa de funcionar.`)) return;
+          await api("/admin/usuarios/" + encodeURIComponent(em), { method: "PUT", body: JSON.stringify({ senha: nova }) });
+          await copiarTxt(msgAcesso(b.dataset.nome, em, nova)); alert(`Nova senha provisória: ${nova}\n\nA mensagem com link, e-mail e senha foi copiada. Cole no WhatsApp ou no e-mail da pessoa.`);
+        } else {
+          if (a === "desativar" && !confirm(`Desativar o acesso de ${em}? A pessoa deixa de entrar na área de notas.`)) return;
+          await api("/admin/usuarios/" + encodeURIComponent(em), { method: "PUT", body: JSON.stringify({ ativo: a === "ativar" }) });
+          toast(a === "ativar" ? "Acesso reativado" : "Acesso desativado");
+        }
+        carregarAcessos();
+      } catch (err) { toast(err.message, "erro", 5000); }
+    });
+  } catch (err) { box.innerHTML = `<div class="erro-box">${esc(err.message)}</div>`; }
 }
 function reduzirLogo(f) {
   return new Promise((ok, falha) => {
@@ -420,6 +458,28 @@ function reduzirLogo(f) {
 }
 function ligarConfig() {
   let logo;
+  $("nSenha").value = senhaProv(); carregarAcessos();
+  $("fAcesso").onsubmit = async ev => {
+    ev.preventDefault();
+    const nome = $("nNome").value.trim(), email = $("nEmail").value.trim().toLowerCase(), papel = $("nPapel").value, senha = $("nSenha").value.trim();
+    if (nome.length < 3) return toast("Informe o nome", "erro");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("Informe um e-mail válido", "erro");
+    if (senha.length < 8) return toast("A senha provisória precisa ter pelo menos 8 caracteres", "erro");
+    try {
+      const todos = await api("/admin/usuarios"), ex = todos.find(u => u.email === email);
+      if (ex && !["clinica", "contabil"].includes(ex.papel)) return toast("Este e-mail já é usuário do WL Sistema. Use outro e-mail para a área de notas.", "erro", 6000);
+      if (ex) {
+        if (!confirm(`${email} já tem acesso à área de notas de outra empresa. Incluir também ${empAtual().empresa}?`)) return;
+        await api("/admin/usuarios/" + encodeURIComponent(email), { method: "PUT", body: JSON.stringify({ nfEmpresas: [...new Set([...(ex.nfEmpresas || []), cid])], ativo: true }) });
+        toast("Acesso incluído. A pessoa usa a mesma senha de antes.", "", 5000);
+      } else {
+        await api("/admin/usuarios", { method: "POST", body: JSON.stringify({ nome, email, papel, senha, nfEmpresas: [cid] }) });
+        await copiarTxt(msgAcesso(nome, email, senha));
+        alert(`Acesso criado para ${email}.\n\nA mensagem com link, e-mail e senha provisória foi copiada. Cole no WhatsApp ou no e-mail da pessoa.`);
+      }
+      $("nNome").value = ""; $("nEmail").value = ""; $("nSenha").value = senhaProv(); carregarAcessos();
+    } catch (err) { toast(err.message, "erro", 5000); }
+  };
   $("cLogo").onchange = async ev => { const f = ev.target.files[0]; if (f) { logo = await reduzirLogo(f); toast("Logo pronta. Salve para aplicar."); } };
   if ($("cTirar")) $("cTirar").onclick = () => { logo = ""; toast("Logo será removida ao salvar."); };
   $("fCfg").onsubmit = async ev => {
