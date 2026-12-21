@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Notas por atendimento · WL Expertise</title>
+<meta name="theme-color" content="#0B5A60">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#0B5A60;--turq:#13A3B5;--verde:#28B260;--txt:#1A2E2E;--txt-2:#5B6B6B;--borda:#E3ECEC;--bg:#F1F5F5;--erro:#C8463D;--alerta:#D99A1E}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Montserrat,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;-webkit-text-size-adjust:100%}
+  header{background:var(--teal);padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+  .marcas{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  .marcas .wl{height:22px;flex:none}
+  .marcas .x{color:rgba(255,255,255,.5);font-size:.8rem}
+  .logo-cli{height:34px;max-width:120px;object-fit:contain;background:#fff;border-radius:8px;padding:3px 6px}
+  .nome-cli{color:#fff;font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menu-u{position:relative;flex:none}
+  .menu-u>button{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;width:38px;height:38px;padding:0;justify-content:center;font-size:.8rem}
+  .menu-u ul{position:absolute;right:0;top:46px;background:#fff;border:1px solid var(--borda);border-radius:12px;list-style:none;padding:6px;min-width:210px;box-shadow:0 12px 30px rgba(0,0,0,.15);display:none}
+  .menu-u.aberto ul{display:block}
+  .menu-u li button,.menu-u li a{display:block;width:100%;text-align:left;background:none;color:var(--txt);font-weight:600;font-size:.86rem;padding:10px 12px;border-radius:8px;text-decoration:none}
+  .menu-u li button:hover,.menu-u li a:hover{background:var(--bg)}
+  .menu-u small{display:block;padding:8px 12px 6px;color:var(--txt-2);font-size:.74rem;border-bottom:1px solid var(--borda);margin-bottom:4px}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+  .abas{display:flex;gap:6px;overflow-x:auto;margin:2px 0 16px;padding-bottom:2px}
+  .abas button{background:#fff;color:var(--teal);border:1.5px solid var(--borda);border-radius:999px;padding:9px 15px;font-size:.84rem;white-space:nowrap}
+  .abas button.ativa{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .abas .n{background:var(--alerta);color:#fff;border-radius:999px;font-size:.7rem;padding:1px 7px;margin-left:2px}
+  .eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--turq);margin-bottom:4px}
+  h1{font-size:1.25rem;color:var(--teal);line-height:1.3}
+  .sub{font-size:.86rem;color:var(--txt-2);margin-top:4px;line-height:1.5}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:18px;margin-bottom:12px}
+  .campo{display:grid;gap:5px;margin-bottom:12px}
+  .campo label{font-size:.78rem;font-weight:700;color:var(--txt-2)}
+  .campo label small{font-weight:500}
+  input,select,textarea{width:100%;border:1.5px solid var(--borda);border-radius:12px;padding:12px;font:inherit;font-size:1rem;outline:none;background:#fff;color:var(--txt)}
+  input:focus,select:focus,textarea:focus{border-color:var(--turq)}
+  input.ok{border-color:var(--verde)} input.ruim{border-color:var(--erro)}
+  textarea{resize:vertical;min-height:80px}
+  .dica{font-size:.75rem;color:var(--txt-2)} .dica.ok{color:#1D7F45} .dica.ruim{color:var(--erro)}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media(max-width:520px){.duas{grid-template-columns:1fr}}
+  button{font:inherit;font-weight:700;font-size:.92rem;border:0;border-radius:12px;padding:13px 18px;cursor:pointer;background:var(--verde);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  button.sec{background:#fff;color:var(--teal);border:1.5px solid var(--borda)}
+  button.perigo{background:#fff;color:var(--erro);border:1.5px solid rgba(200,70,61,.3)}
+  button.lnk{background:none;color:var(--turq);padding:6px 2px;font-size:.82rem}
+  button.full{width:100%}
+  button:disabled{opacity:.55;cursor:default}
+  .at{border-left:4px solid var(--turq)}
+  .at.corrigir{border-left-color:var(--erro)} .at.enviada{border-left-color:var(--verde)} .at.cancelado{opacity:.6;border-left-color:var(--txt-2)} .at.erro_envio{border-left-color:var(--alerta)}
+  .at-cab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .at h3{font-size:1rem;line-height:1.35}
+  .at .info{font-size:.84rem;color:var(--txt-2);margin-top:4px;line-height:1.5}
+  .chip{font-size:.7rem;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--bg);color:var(--teal);white-space:nowrap}
+  .chip.aguardando{background:rgba(19,163,181,.12);color:#0D6F7C}
+  .chip.corrigir{background:rgba(200,70,61,.1);color:var(--erro)}
+  .chip.enviada{background:rgba(40,178,96,.12);color:#1D7F45}
+  .chip.erro_envio{background:rgba(217,154,30,.15);color:#8A5E0A}
+  .motivo{margin-top:10px;font-size:.84rem;background:rgba(200,70,61,.07);border-radius:10px;padding:9px 11px;color:#8E2F28}
+  .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .acoes button{padding:10px 14px;font-size:.84rem}
+  .dados{display:grid;gap:6px;margin-top:12px}
+  .dado{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:8px 10px}
+  .dado small{display:block;font-size:.68rem;font-weight:700;color:var(--txt-2);text-transform:uppercase;letter-spacing:.06em}
+  .dado span{font-size:.92rem;word-break:break-word;white-space:pre-line}
+  .dado div{flex:1;min-width:0}
+  .dado button{background:#fff;color:var(--teal);border:1px solid var(--borda);padding:7px 10px;font-size:.75rem;border-radius:8px;flex:none}
+  .dado.obs{background:rgba(217,154,30,.1)}
+  .hist{margin-top:10px;font-size:.76rem;color:var(--txt-2);border-top:1px dashed var(--borda);padding-top:8px;display:grid;gap:3px}
+  .vazio,.centro{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:28px 20px;text-align:center;color:var(--txt-2);font-size:.9rem;line-height:1.55}
+  .busca{margin-bottom:12px}
+  .login{max-width:400px;margin:40px auto}
+  .login .logo{display:block;height:44px;margin:0 auto 18px}
+  .erro-box{background:rgba(200,70,61,.08);color:#8E2F28;border-radius:10px;padding:10px 12px;font-size:.84rem;margin-bottom:12px}
+  .rod{font-size:.72rem;color:var(--txt-2);text-align:center;margin-top:26px;line-height:1.6}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--teal);color:#fff;font-size:.86rem;font-weight:600;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:20;max-width:calc(100vw - 32px)}
+  .toast.erro{background:var(--erro)}
+  .oculto{display:none!important}
+  .logo-prev{height:56px;max-width:200px;object-fit:contain;border:1px solid var(--borda);border-radius:10px;padding:6px;background:#fff}
+</style>
+</head>
+<body>
+<header id="cab"><div class="marcas"><img class="wl" src="logo-branca.png" alt="WL Expertise"></div></header>
+<div class="wrap" id="app"><div class="centro">Carregando…</div></div>
+<script>
+const API = "https://wl-sistema-api.wlexpertise.workers.dev";
+const SESSAO = "wl.sessao.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lerLocal = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const gravarLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const brl = v => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const dataBR = d => d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : "";
+const dataHora = iso => iso ? new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+const hoje = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4); return d.toISOString().slice(0, 10); };
+const soDig = s => String(s || "").replace(/\D/g, "");
+function cpfValido(c) {
+  c = soDig(c);
+  if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  for (const n of [9, 10]) { let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); if (((s * 10) % 11) % 10 !== +c[n]) return false; }
+  return true;
+}
+const mascCPF = v => soDig(v).slice(0, 11).replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+const mascTel = v => { const d = soDig(v).slice(0, 11); return d.length <= 10 ? d.replace(/(\d{2})(\d)/, "($1) $2").replace(/(\d{4})(\d)/, "$1-$2") : d.replace(/(\d{2})(\d)/, "($1) $2").replace(/(\d{5})(\d)/, "$1-$2"); };
+const mascValor = v => { const d = soDig(v); if (!d) return ""; return (Number(d) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+const valorNum = v => Number(soDig(v)) / 100;
+const STATUS = { aguardando: "Aguardando emissão", corrigir: "Corrigir dados", enviada: "Nota enviada", erro_envio: "Erro no envio", cancelado: "Cancelado" };
+function toast(msg, tipo = "", ms = 3200) {
+  const t = document.createElement("div"); t.className = "toast " + tipo; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), ms);
+}
+async function api(caminho, opcoes = {}) {
+  const s = lerLocal(SESSAO);
+  const r = await fetch(API + caminho, { ...opcoes, headers: { "Content-Type": "application/json", "X-Site": location.href, ...(s?.token ? { Authorization: "Bearer " + s.token } : {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && caminho !== "/auth/login" && caminho !== "/auth/senha") { try { localStorage.removeItem(SESSAO); } catch {} telaLogin("Sua sessão expirou. Entre novamente."); throw new Error("Sessão expirada"); }
+  if (!r.ok) throw new Error(j.erro || "Erro " + r.status);
+  return j;
+}
+
+/* ---------- estado ---------- */
+let eu = null, empresas = [], formas = [], cid = null, aba = null, itens = [], editando = null;
+const empAtual = () => empresas.find(e => e.cid === cid) || null;
+const papel = () => eu?.papel;
+const podeClinica = () => papel() === "clinica" || papel() === "master";
+const podeContabil = () => papel() === "contabil" || papel() === "master";
+
+/* ---------- login ---------- */
+function telaLogin(msg = "") {
+  $("cab").innerHTML = `<div class="marcas"><img class="wl" src="logo-branca.png" alt="WL Expertise"></div>`;
+  $("app").innerHTML = `<div class="login card"><img class="logo" src="logo-cor.png" alt="WL Expertise">
+    <h1 style="text-align:center">Notas por atendimento</h1><p class="sub" style="text-align:center;margin-bottom:18px">Entre com o e-mail e a senha que você recebeu.</p>
+    ${msg ? `<div class="erro-box">${esc(msg)}</div>` : ""}
+    <form id="fLogin"><div class="campo"><label>E-mail</label><input id="lEmail" type="email" autocomplete="username" required></div>
+      <div class="campo"><label>Senha</label><input id="lSenha" type="password" autocomplete="current-password" required></div>
+      <button class="full" id="lBtn">Entrar</button></form></div>`;
+  $("fLogin").onsubmit = async e => {
+    e.preventDefault(); const b = $("lBtn"); b.disabled = true; b.textContent = "Entrando…";
+    try {
+      const r = await api("/auth/login", { method: "POST", body: JSON.stringify({ email: $("lEmail").value.trim(), senha: $("lSenha").value }) });
+      gravarLocal(SESSAO, { token: r.token });
+      if (r.usuario.trocarSenha) return telaSenha(true);
+      iniciar();
+    } catch (err) { telaLogin(err.message === "Failed to fetch" ? "Não foi possível falar com o servidor. Verifique a internet." : err.message); }
+  };
+}
+function telaSenha(obrigatorio) {
+  $("app").innerHTML = `<div class="login card"><h1>${obrigatorio ? "Crie sua senha" : "Alterar senha"}</h1>
+    <p class="sub" style="margin-bottom:16px">${obrigatorio ? "Primeiro acesso: troque a senha provisória por uma senha só sua." : "Informe a senha atual e a nova."}</p>
+    <form id="fSenha"><div class="campo"><label>Senha atual</label><input id="sA" type="password" autocomplete="current-password" required></div>
+      <div class="campo"><label>Nova senha <small>· mínimo de 8 caracteres, com letras e números</small></label><input id="sN" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="campo"><label>Repita a nova senha</label><input id="sN2" type="password" autocomplete="new-password" required></div>
+      <button class="full">Salvar senha</button>${obrigatorio ? "" : `<button type="button" class="lnk full" id="sVoltar">Voltar</button>`}</form></div>`;
+  if (!obrigatorio) $("sVoltar").onclick = () => render();
+  $("fSenha").onsubmit = async e => {
+    e.preventDefault();
+    if ($("sN").value !== $("sN2").value) return toast("As senhas não conferem", "erro");
+    try { const r = await api("/auth/senha", { method: "POST", body: JSON.stringify({ atual: $("sA").value, nova: $("sN").value }) }); gravarLocal(SESSAO, { token: r.token }); toast("Senha alterada"); iniciar(); }
+    catch (err) { toast(err.message, "erro", 5000); }
+  };
+}
+function sair() { try { localStorage.removeItem(SESSAO); } catch {} telaLogin(); }
+
+/* ---------- início ---------- */
+async function iniciar() {
+  if (!lerLocal(SESSAO)?.token) return telaLogin();
+  $("app").innerHTML = `<div class="centro">Carregando…</div>`;
+  try {
+    const r = await api("/nf/eu");
+    eu = r.usuario; empresas = r.empresas; formas = r.formas;
+    if (eu.trocarSenha) return telaSenha(true);
+    if (!["clinica", "contabil", "master"].includes(eu.papel)) { $("app").innerHTML = `<div class="centro"><h1>Sem acesso</h1><p class="sub">Seu usuário não tem acesso à área de notas.</p><p style="margin-top:14px"><a href="index.html">Voltar ao WL Sistema</a></p></div>`; return; }
+    const pedido = new URLSearchParams(location.search).get("c"), salvo = lerLocal("wl.nf.empresa");
+    cid = [pedido, salvo].find(c => c && empresas.some(e => e.cid === c)) || empresas[0]?.cid || null;
+    if (!cid) { cabecalho(); $("app").innerHTML = `<div class="centro"><h1>Nenhuma empresa ativa</h1><p class="sub">${eu.papel === "master" ? "Ative o módulo de notas na página do cliente, no WL Sistema." : "Seu acesso ainda não foi vinculado a uma empresa. Fale com a WL Expertise."}</p></div>`; return; }
+    aba = aba || (podeClinica() && eu.papel !== "master" ? "novo" : "fila");
+    await carregar(); render();
+  } catch (err) { if (err.message !== "Sessão expirada") $("app").innerHTML = `<div class="centro"><h1>Não foi possível carregar</h1><p class="sub">${esc(err.message)}</p><p style="margin-top:14px"><button class="sec" onclick="iniciar()">Tentar de novo</button></p></div>`; }
+}
+async function carregar() {
+  const vista = aba === "fila" ? "fila" : aba === "emitidas" ? "emitidas" : "todos";
+  if (aba === "novo" || aba === "config") { itens = []; return; }
+  const r = await api(`/nf/${cid}/lista?vista=${vista}`);
+  itens = r.itens;
+  const i = empresas.findIndex(e => e.cid === cid); if (i >= 0) empresas[i] = r.empresa;
+}
+function cabecalho() {
+  const e = empAtual();
+  $("cab").innerHTML = `<div class="marcas"><img class="wl" src="logo-branca.png" alt="WL Expertise">${e ? `<span class="x">×</span>${e.logo ? `<img class="logo-cli" src="${esc(e.logo)}" alt="${esc(e.empresa)}">` : `<span class="nome-cli">${esc(e.empresa)}</span>`}` : ""}</div>
+    <div class="menu-u" id="menuU"><button aria-label="Menu">${esc((eu?.nome || "?").split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase())}</button>
+      <ul><small>${esc(eu?.nome || "")}<br>${esc(eu?.email || "")}</small>
+        ${empresas.length > 1 ? empresas.map(x => `<li><button data-emp="${esc(x.cid)}">${x.cid === cid ? "✓ " : ""}${esc(x.empresa)}</button></li>`).join("") : ""}
+        ${eu?.papel === "master" ? `<li><a href="index.html">Voltar ao WL Sistema</a></li>` : ""}
+        <li><button data-m="senha">Alterar senha</button></li><li><button data-m="sair">Sair</button></li></ul></div>`;
+  const mu = $("menuU");
+  mu.querySelector(":scope>button").onclick = ev => { ev.stopPropagation(); mu.classList.toggle("aberto"); };
+  document.onclick = () => mu.classList.remove("aberto");
+  mu.querySelectorAll("[data-emp]").forEach(b => b.onclick = async () => { cid = b.dataset.emp; gravarLocal("wl.nf.empresa", cid); editando = null; await carregar(); render(); });
+  mu.querySelector("[data-m=senha]").onclick = () => telaSenha(false);
+  mu.querySelector("[data-m=sair]").onclick = sair;
+}
+function abas() {
+  const l = [];
+  if (podeClinica()) l.push(["novo", editando ? "Editar atendimento" : "Novo atendimento"], ["atend", "Atendimentos"]);
+  if (podeContabil()) l.push(["fila", "Fila de emissão"], ["emitidas", "Notas emitidas"]);
+  if (eu.papel === "master") l.push(["config", "Configuração"]);
+  return `<nav class="abas">${l.map(([k, t]) => `<button data-aba="${k}" class="${aba === k ? "ativa" : ""}">${t}</button>`).join("")}</nav>`;
+}
+function render() {
+  cabecalho();
+  const e = empAtual();
+  const corpo = aba === "novo" ? telaNovo() : aba === "atend" ? telaAtend() : aba === "fila" ? telaFila() : aba === "emitidas" ? telaEmitidas() : telaConfig();
+  $("app").innerHTML = `${abas()}${corpo}<p class="rod">${esc(e?.empresa || "")} · Sistema de gestão WL Expertise</p>`;
+  $("app").querySelectorAll("[data-aba]").forEach(b => b.onclick = async () => { if (aba === "novo" && b.dataset.aba !== "novo") editando = null; aba = b.dataset.aba; $("app").querySelector(".abas").insertAdjacentHTML("afterend", `<div class="centro">Carregando…</div>`); try { await carregar(); } catch (err) { toast(err.message, "erro"); } render(); });
+  if (aba === "novo") ligarNovo();
+  if (aba === "config") ligarConfig();
+  ligarAcoes();
+}
+
+/* ---------- clínica: cadastro ---------- */
+function telaNovo() {
+  const r = editando, p = r?.paciente || {}, e = empAtual();
+  const sugest = [...new Set([...(e?.servicos || []), ...(lerLocal("wl.nf.servicos." + cid) || [])])];
+  return `<div class="card">
+    <p class="eyebrow">${r ? (r.status === "corrigir" ? "Corrigir e reenviar" : "Editar atendimento " + esc(r.numero)) : "Novo atendimento"}</p>
+    <h1>${r ? esc(p.nome) : "Dados para a nota fiscal"}</h1>
+    <p class="sub">${r ? "Ajuste o que for preciso e salve." : "Preencha com o paciente presente. Se ele já veio antes, os dados aparecem ao digitar o CPF."}</p>
+    ${r?.status === "corrigir" ? `<div class="motivo" style="margin-top:12px"><b>A contabilidade pediu:</b> ${esc(r.motivo)}</div>` : ""}
+    <form id="fAt" style="margin-top:16px" novalidate>
+      <div class="campo"><label>CPF do paciente *</label><input id="aCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" value="${esc(p.cpf || "")}"><span class="dica" id="dCpf"></span></div>
+      <div class="campo"><label>Nome completo *</label><input id="aNome" autocomplete="off" value="${esc(p.nome || "")}"></div>
+      <div class="duas"><div class="campo"><label>E-mail *</label><input id="aEmail" type="email" inputmode="email" autocomplete="off" value="${esc(p.email || "")}"></div>
+        <div class="campo"><label>Telefone</label><input id="aTel" inputmode="tel" autocomplete="off" placeholder="(31) 99999-9999" value="${esc(p.tel || "")}"></div></div>
+      <div class="campo"><label>Qual foi o atendimento? *</label><input id="aServ" list="lServ" autocomplete="off" placeholder="Ex.: Consulta" value="${esc(r?.servico || "")}"><datalist id="lServ">${sugest.map(s => `<option value="${esc(s)}">`).join("")}</datalist></div>
+      <div class="duas"><div class="campo"><label>Valor (R$) *</label><input id="aValor" inputmode="numeric" placeholder="0,00" value="${r ? esc(mascValor(Math.round(r.valor * 100))) : ""}"></div>
+        <div class="campo"><label>Forma de pagamento *</label><select id="aForma"><option value="">Selecione</option>${formas.map(f => `<option ${r?.forma === f ? "selected" : ""}>${esc(f)}</option>`).join("")}</select></div></div>
+      <div class="campo"><label>Data da consulta *</label><input id="aData" type="date" value="${esc(r?.data || hoje())}"></div>
+      <div class="campo"><label>Observação para a emissão da nota <small>· opcional</small></label><textarea id="aObs" rows="3" placeholder="Ex.: emitir no nome do responsável, incluir CID, etc.">${esc(r?.obs || "")}</textarea></div>
+      <div id="aErro" class="erro-box oculto"></div>
+      <button class="full" id="aBtn">${r ? (r.status === "corrigir" ? "Corrigir e reenviar para emissão" : "Salvar alterações") : "Enviar para emissão da NF"}</button>
+      ${r ? `<div class="acoes" style="justify-content:space-between"><button type="button" class="sec" id="aVoltar">Voltar</button><button type="button" class="perigo" id="aCancelar">Cancelar pedido de nota</button></div>` : ""}
+    </form></div>`;
+}
+function ligarNovo() {
+  const cpf = $("aCpf"), d = $("dCpf");
+  let ultimo = "";
+  const checar = async () => {
+    cpf.value = mascCPF(cpf.value);
+    const dig = soDig(cpf.value);
+    cpf.classList.remove("ok", "ruim"); d.className = "dica"; d.textContent = "";
+    if (dig.length < 11) return;
+    if (!cpfValido(dig)) { cpf.classList.add("ruim"); d.className = "dica ruim"; d.textContent = "CPF inválido. Confira os números."; return; }
+    cpf.classList.add("ok"); d.className = "dica ok"; d.textContent = "CPF válido";
+    if (editando || dig === ultimo) return; ultimo = dig;
+    try {
+      const pac = await api(`/nf/${cid}/paciente?cpf=${dig}`);
+      if (pac && soDig(cpf.value) === dig) {
+        if (!$("aNome").value) $("aNome").value = pac.nome || "";
+        if (!$("aEmail").value) $("aEmail").value = pac.email || "";
+        if (!$("aTel").value) $("aTel").value = pac.tel || "";
+        d.textContent = "CPF válido · paciente já cadastrado, dados preenchidos";
+      }
+    } catch {}
+  };
+  cpf.oninput = checar; if (cpf.value) checar();
+  $("aTel").oninput = e => e.target.value = mascTel(e.target.value);
+  $("aValor").oninput = e => e.target.value = mascValor(e.target.value);
+  if ($("aVoltar")) $("aVoltar").onclick = () => { editando = null; aba = "atend"; carregar().then(render); };
+  if ($("aCancelar")) $("aCancelar").onclick = async () => {
+    if (!confirm("Cancelar o pedido de nota deste atendimento? A contabilidade deixa de vê-lo na fila.")) return;
+    try { await api(`/nf/${cid}/atendimento/${editando.id}`, { method: "PUT", body: JSON.stringify({ cancelar: true }) }); toast("Pedido cancelado"); editando = null; aba = "atend"; await carregar(); render(); }
+    catch (err) { toast(err.message, "erro", 5000); }
+  };
+  $("fAt").onsubmit = async ev => {
+    ev.preventDefault();
+    const er = $("aErro"), erro = m => { er.textContent = m; er.classList.remove("oculto"); er.scrollIntoView({ block: "center", behavior: "smooth" }); };
+    er.classList.add("oculto");
+    const corpo = { paciente: { cpf: soDig(cpf.value), nome: $("aNome").value.trim(), email: $("aEmail").value.trim(), tel: $("aTel").value.trim() },
+      servico: $("aServ").value.trim(), valor: valorNum($("aValor").value), forma: $("aForma").value, data: $("aData").value, obs: $("aObs").value.trim() };
+    if (!cpfValido(corpo.paciente.cpf)) return erro("Confira o CPF: ele não é válido.");
+    if (corpo.paciente.nome.split(/\s+/).length < 2) return erro("Informe o nome completo do paciente.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(corpo.paciente.email)) return erro("Informe um e-mail válido. É para ele que a nota será enviada.");
+    if (!corpo.servico) return erro("Informe qual foi o atendimento.");
+    if (!(corpo.valor > 0)) return erro("Informe o valor do atendimento.");
+    if (!corpo.forma) return erro("Selecione a forma de pagamento.");
+    if (!corpo.data) return erro("Informe a data da consulta.");
+    const b = $("aBtn"); b.disabled = true; b.textContent = "Enviando…";
+    try {
+      if (editando) await api(`/nf/${cid}/atendimento/${editando.id}`, { method: "PUT", body: JSON.stringify(corpo) });
+      else await api(`/nf/${cid}/atendimento`, { method: "POST", body: JSON.stringify(corpo) });
+      const hs = [corpo.servico, ...(lerLocal("wl.nf.servicos." + cid) || []).filter(x => x !== corpo.servico)].slice(0, 15); gravarLocal("wl.nf.servicos." + cid, hs);
+      toast(editando ? "Atendimento atualizado e enviado para emissão" : "Enviado para emissão da nota ✓");
+      editando = null; render(); window.scrollTo(0, 0);
+    } catch (err) { erro(err.message); b.disabled = false; b.textContent = "Tentar de novo"; }
+  };
+}
+
+/* ---------- listas ---------- */
+const chipSt = r => `<span class="chip ${r.status}">${STATUS[r.status] || r.status}${r.status === "enviada" && r.emailEm ? " · " + dataHora(r.emailEm).slice(0, 5) : ""}</span>`;
+const historico = r => `<details class="hist"><summary>Histórico</summary>${(r.hist || []).slice().reverse().map(h => `<div>${dataHora(h.em)} · ${esc(h.por)}: ${esc(h.acao)}</div>`).join("")}</details>`;
+function telaAtend() {
+  return `<div style="margin:0 2px 12px"><h1>Atendimentos</h1><p class="sub">Últimos 120 dias. Toque para corrigir, baixar ou reenviar a nota.</p></div>
+    <input class="busca" id="busca" placeholder="Buscar por nome, CPF ou atendimento">
+    <div id="lista">${listaAtend(itens)}</div>`;
+}
+function listaAtend(l) {
+  if (!l.length) return `<div class="vazio">Nenhum atendimento por aqui ainda.</div>`;
+  return l.map(r => `<div class="card at ${r.status}" data-busca="${esc((r.paciente.nome + " " + r.paciente.cpf + " " + r.servico).toLowerCase())}">
+    <div class="at-cab"><div><h3>${esc(r.paciente.nome)}</h3><p class="info">${esc(r.servico)} · ${dataBR(r.data)} · ${brl(r.valor)} · ${esc(r.forma)}</p></div>${chipSt(r)}</div>
+    ${r.status === "corrigir" ? `<div class="motivo"><b>Corrigir:</b> ${esc(r.motivo)}</div>` : ""}
+    ${r.status === "erro_envio" ? `<div class="motivo">O e-mail não foi entregue: ${esc(r.emailErro || "")}. Confira o e-mail do paciente.</div>` : ""}
+    <div class="acoes">
+      ${["aguardando", "corrigir"].includes(r.status) ? `<button class="${r.status === "corrigir" ? "" : "sec"}" data-a="editar" data-id="${r.id}">${r.status === "corrigir" ? "Corrigir dados" : "Editar"}</button>` : ""}
+      ${r.temNota ? `<button class="sec" data-a="baixar" data-id="${r.id}">Baixar nota</button><button class="sec" data-a="reenviar" data-id="${r.id}">Reenviar ao paciente</button>` : ""}
+    </div>${historico(r)}</div>`).join("");
+}
+const dado = (rot, val, cls = "") => val ? `<div class="dado ${cls}"><div><small>${rot}</small><span>${esc(val)}</span></div><button type="button" data-copiar="${esc(val)}">Copiar</button></div>` : "";
+function telaFila() {
+  const l = itens.filter(r => r.status === "aguardando");
+  return `<div style="margin:0 2px 12px"><h1>Fila de emissão</h1><p class="sub">${l.length ? `${l.length} nota${l.length === 1 ? "" : "s"} para emitir. Copie os dados, emita no seu sistema e anexe o PDF: o paciente recebe a nota por e-mail na hora.` : "Nenhuma nota pendente."}</p></div>
+    ${l.length ? l.map(r => `<div class="card at">
+      <div class="at-cab"><div><h3>${esc(r.paciente.nome)}</h3><p class="info">${esc(r.numero)} · cadastrado ${dataHora(r.criadoEm)} por ${esc(r.criadoPor)}</p></div>${chipSt(r)}</div>
+      <div class="dados">${dado("Nome", r.paciente.nome)}${dado("CPF", r.paciente.cpf)}${dado("E-mail", r.paciente.email)}${dado("Telefone", r.paciente.tel)}
+        ${dado("Atendimento", r.servico)}${dado("Valor", brl(r.valor))}${dado("Forma de pagamento", r.forma)}${dado("Data da consulta", dataBR(r.data))}${dado("Observação para a nota", r.obs, "obs")}</div>
+      <div class="acoes"><button data-a="anexar" data-id="${r.id}">Anexar nota (PDF)</button><button class="perigo" data-a="devolver" data-id="${r.id}">Devolver para correção</button></div>
+      ${historico(r)}</div>`).join("") : `<div class="vazio">Tudo emitido por aqui ✓</div>`}
+    <input type="file" id="arqNota" accept="application/pdf,.pdf" class="oculto">`;
+}
+function telaEmitidas() {
+  return `<div style="margin:0 2px 12px"><h1>Notas emitidas</h1><p class="sub">Últimos 120 dias.</p></div>
+    <input class="busca" id="busca" placeholder="Buscar por nome, CPF ou atendimento">
+    <div id="lista">${itens.length ? itens.map(r => `<div class="card at ${r.status}" data-busca="${esc((r.paciente.nome + " " + r.paciente.cpf + " " + r.servico).toLowerCase())}">
+      <div class="at-cab"><div><h3>${esc(r.paciente.nome)}</h3><p class="info">${esc(r.servico)} · ${dataBR(r.data)} · ${brl(r.valor)}${r.nota?.numero ? " · NF " + esc(r.nota.numero) : ""}</p><p class="info">${esc(r.paciente.email)}</p></div>${chipSt(r)}</div>
+      ${r.status === "erro_envio" ? `<div class="motivo">O e-mail não foi entregue: ${esc(r.emailErro || "")}</div>` : ""}
+      <div class="acoes"><button class="sec" data-a="baixar" data-id="${r.id}">Baixar nota</button><button class="sec" data-a="reenviar" data-id="${r.id}">Reenviar ao paciente</button><button class="sec" data-a="anexar" data-id="${r.id}">Substituir nota</button></div>
+      ${historico(r)}</div>`).join("") : `<div class="vazio">Nenhuma nota emitida nos últimos 120 dias.</div>`}</div>
+    <input type="file" id="arqNota" accept="application/pdf,.pdf" class="oculto">`;
+}
+let alvoAnexo = null;
+function ligarAcoes() {
+  const busca = $("busca");
+  if (busca) busca.oninput = () => { const q = busca.value.trim().toLowerCase(), qd = soDig(q); $("lista").querySelectorAll("[data-busca]").forEach(c => c.classList.toggle("oculto", !!q && !(c.dataset.busca.includes(q) || (qd && soDig(c.dataset.busca).includes(qd))))); };
+  $("app").querySelectorAll("[data-copiar]").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copiar); } catch { const t = document.createElement("textarea"); t.value = b.dataset.copiar; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    b.textContent = "Copiado ✓"; setTimeout(() => b.textContent = "Copiar", 1500);
+  });
+  const arq = $("arqNota");
+  if (arq) arq.onchange = async () => {
+    const f = arq.files[0], r = alvoAnexo; arq.value = "";
+    if (!f || !r) return;
+    if (f.size > 5 * 1024 * 1024) return toast("O PDF passa de 5 MB", "erro");
+    const numero = prompt(`Número da nota (opcional):`, r.nota?.numero || "") ?? null;
+    if (numero === null) return;
+    if (!confirm(`Enviar a nota de ${r.paciente.nome} para ${r.paciente.email}?`)) return;
+    toast("Enviando a nota…", "", 2000);
+    try {
+      const base64 = await new Promise((ok, falha) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.onerror = falha; fr.readAsDataURL(f); });
+      const res = await api(`/nf/${cid}/atendimento/${r.id}/nota`, { method: "POST", body: JSON.stringify({ nome: f.name, numero, base64 }) });
+      toast(res.status === "enviada" ? `Nota enviada para ${r.paciente.email} ✓` : "A nota foi salva, mas o e-mail falhou. Use Reenviar.", res.status === "enviada" ? "" : "erro", 5000);
+      await carregar(); render();
+    } catch (err) { toast(err.message, "erro", 5000); }
+  };
+  $("app").querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
+    const r = itens.find(x => x.id === b.dataset.id); if (!r) return;
+    const a = b.dataset.a;
+    if (a === "editar") { editando = r; aba = "novo"; render(); window.scrollTo(0, 0); return; }
+    if (a === "anexar") { alvoAnexo = r; $("arqNota").click(); return; }
+    if (a === "devolver") {
+      const motivo = prompt(`O que a clínica precisa corrigir no atendimento de ${r.paciente.nome}?`);
+      if (!motivo?.trim()) return;
+      try { await api(`/nf/${cid}/atendimento/${r.id}/devolver`, { method: "POST", body: JSON.stringify({ motivo }) }); toast("Devolvido para a clínica corrigir"); await carregar(); render(); }
+      catch (err) { toast(err.message, "erro", 5000); }
+      return;
+    }
+    if (a === "reenviar") {
+      if (!confirm(`Reenviar a nota para ${r.paciente.email}?`)) return;
+      b.disabled = true;
+      try { const res = await api(`/nf/${cid}/atendimento/${r.id}/reenviar`, { method: "POST", body: "{}" }); toast(res.status === "enviada" ? "Nota reenviada ✓" : "Falha no envio: " + (res.emailErro || ""), res.status === "enviada" ? "" : "erro", 5000); await carregar(); render(); }
+      catch (err) { toast(err.message, "erro", 5000); b.disabled = false; }
+      return;
+    }
+    if (a === "baixar") {
+      b.disabled = true;
+      try {
+        const res = await api(`/nf/${cid}/atendimento/${r.id}/nota`);
+        const bin = atob(res.base64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([u8], { type: "application/pdf" }));
+        const l = document.createElement("a"); l.href = url; l.download = res.nome; document.body.appendChild(l); l.click(); l.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (err) { toast(err.message, "erro", 5000); }
+      b.disabled = false;
+    }
+  });
+}
+
+/* ---------- master: configuração ---------- */
+function telaConfig() {
+  const e = empAtual();
+  return `<div class="card"><p class="eyebrow">Configuração</p><h1>${esc(e.empresa)}</h1><p class="sub">Somente o usuário master vê esta área. Os acessos da clínica e da contabilidade são criados em WL Sistema → Sistema → Usuários.</p>
+    <form id="fCfg" style="margin-top:16px">
+      <div class="campo"><label>Nome exibido</label><input id="cNome" value="${esc(e.empresa)}"></div>
+      <div class="campo"><label>Logo da empresa <small>· PNG ou JPG, aparece no topo ao lado da logo da WL</small></label>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${e.logo ? `<img class="logo-prev" src="${esc(e.logo)}" alt="">` : `<span class="dica">Sem logo</span>`}<input id="cLogo" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:260px">${e.logo ? `<button type="button" class="lnk" id="cTirar">Remover</button>` : ""}</div></div>
+      <div class="campo"><label>E-mail do financeiro da empresa <small>· recebe cópia de cada nota enviada ao paciente</small></label><input id="cCc" type="email" value="${esc(e.ccEmail)}"></div>
+      <div class="campo"><label>Atendimentos mais comuns <small>· um por linha, viram sugestões no cadastro</small></label><textarea id="cServ" rows="4">${esc((e.servicos || []).join("\n"))}</textarea></div>
+      <div class="campo"><label><input type="checkbox" id="cAtivo" style="width:auto;margin-right:8px" ${e.ativo ? "checked" : ""}>Módulo ativo (desmarcado, clínica e contabilidade perdem o acesso)</label></div>
+      <button class="full">Salvar configuração</button></form></div>`;
+}
+function reduzirLogo(f) {
+  return new Promise((ok, falha) => {
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => { const k = Math.min(1, 360 / img.width, 140 / img.height), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL("image/png")); };
+    img.onerror = falha; img.src = url;
+  });
+}
+function ligarConfig() {
+  let logo;
+  $("cLogo").onchange = async ev => { const f = ev.target.files[0]; if (f) { logo = await reduzirLogo(f); toast("Logo pronta. Salve para aplicar."); } };
+  if ($("cTirar")) $("cTirar").onclick = () => { logo = ""; toast("Logo será removida ao salvar."); };
+  $("fCfg").onsubmit = async ev => {
+    ev.preventDefault();
+    try {
+      const r = await api(`/nf/cfg/${cid}`, { method: "PUT", body: JSON.stringify({ empresa: $("cNome").value, ccEmail: $("cCc").value, servicos: $("cServ").value.split("\n"), ativo: $("cAtivo").checked, ...(logo !== undefined ? { logo } : {}) }) });
+      const i = empresas.findIndex(x => x.cid === cid); empresas[i] = r; toast("Configuração salva"); render();
+    } catch (err) { toast(err.message, "erro", 5000); }
+  };
+}
+
+iniciar();
+</script>
+</body>
+</html>
